@@ -166,84 +166,160 @@
   </section>
 
   <!-- ===== CONTOH KERJA BA ===== -->
-  <section class="section" id="contoh">
-    <h3 class="judul-section">Contoh Kerja BA</h3>
-    <p class="sub-section">Contoh dengan data dummy, bukan dokumen asli klien</p>
-
-    <div class="tab-wrap muncul">
-      <div class="tab-tombol">
-        <button class="tab aktif" data-tab="flow">Swimlane Flow</button>
-        <button class="tab" data-tab="rule">Business Rule</button>
-        <button class="tab" data-tab="story">User Story</button>
-        <button class="tab" data-tab="error">Error Mapping</button>
-      </div>
-
-      <!-- Tab 1: Flow -->
-      <div class="tab-isi aktif" id="tab-flow">
-        <p class="judul-contoh">Fitur: Transfer Antar Rekening (contoh)</p>
-        <div class="swimlane">
-          <div class="lane"><span class="lane-nama">User</span>
-            <div class="step">Isi rekening tujuan &amp; nominal</div>
-            <div class="step">Input PIN</div>
-            <div class="step akhir">Lihat bukti transfer</div>
-          </div>
-          <div class="lane"><span class="lane-nama">Mobile App</span>
-            <div class="step">Validasi format input</div>
-            <div class="step">Tampilkan konfirmasi</div>
-            <div class="step">Tampilkan hasil</div>
-          </div>
-          <div class="lane"><span class="lane-nama">Backend</span>
-            <div class="step">Cek saldo &amp; limit</div>
-            <div class="step">Verifikasi PIN</div>
-            <div class="step">Kirim ke middleware</div>
-          </div>
-          <div class="lane"><span class="lane-nama">Core Banking</span>
-            <div class="step kosong"></div>
-            <div class="step kosong"></div>
-            <div class="step">Debit &amp; kredit rekening</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tab 2: Business Rule -->
-      <div class="tab-isi" id="tab-rule">
-        <p class="judul-contoh">Business Rule: Transfer Antar Rekening (contoh)</p>
-        <table class="tabel">
-          <tr><th>Kode</th><th>Aturan</th></tr>
-          <tr><td>BR-01</td><td>Nominal transfer minimal Rp 10.000.</td></tr>
-          <tr><td>BR-02</td><td>Total transfer per hari tidak boleh melebihi limit harian nasabah.</td></tr>
-          <tr><td>BR-03</td><td>PIN salah 3 kali berturut-turut, akun diblokir sementara.</td></tr>
-          <tr><td>BR-04</td><td>Rekening tujuan wajib berstatus aktif.</td></tr>
-        </table>
-      </div>
-
-      <!-- Tab 3: User Story -->
-      <div class="tab-isi" id="tab-story">
-        <p class="judul-contoh">User Story (contoh)</p>
-        <div class="story">
-          <p><b>Sebagai</b> nasabah,<br><b>saya ingin</b> mentransfer dana ke rekening lain lewat aplikasi,<br><b>sehingga</b> saya tidak perlu datang ke kantor cabang.</p>
-          <p class="judul-kecil">Acceptance Criteria</p>
-          <ul class="ceklis">
-            <li>Sistem menolak nominal di bawah Rp 10.000 dengan pesan yang jelas.</li>
-            <li>Halaman konfirmasi menampilkan nama penerima sebelum input PIN.</li>
-            <li>Bukti transfer bisa dibagikan setelah transaksi berhasil.</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Tab 4: Error Mapping -->
-      <div class="tab-isi" id="tab-error">
-        <p class="judul-contoh">Mapping Error Code (contoh)</p>
-        <table class="tabel">
-          <tr><th>Kode</th><th>Kondisi</th><th>Pesan ke User</th></tr>
-          <tr><td>E01</td><td>Saldo tidak cukup</td><td>Saldo Anda tidak mencukupi.</td></tr>
-          <tr><td>E02</td><td>Melebihi limit harian</td><td>Transaksi melebihi limit harian.</td></tr>
-          <tr><td>E03</td><td>Rekening tujuan tidak aktif</td><td>Rekening tujuan tidak dapat menerima dana.</td></tr>
-          <tr><td>E99</td><td>Timeout sistem</td><td>Terjadi gangguan, silakan coba lagi.</td></tr>
-        </table>
-      </div>
-    </div>
-  </section>
+  
+<section class="section" id="contoh">
+    
+<h3 class="judul-section">Contoh Kerja BA</h3>
+    
+<p class="sub-section">Contoh dengan format dokumen yang biasa saya susun. Data dummy, bukan dokumen asli klien</p>
+    
+<div class="tab-wrap muncul">
+      
+<div class="tab-tombol">
+        
+<button class="tab aktif" data-tab="flow">Swimlane Flow</button>
+        
+<button class="tab" data-tab="rule">Business Rule</button>
+        
+<button class="tab" data-tab="story">User Story</button>
+        
+<button class="tab" data-tab="error">Error Mapping</button>
+      
+</div>
+      
+<!-- Tab 1: Flow -->
+      
+<div class="tab-isi aktif" id="tab-flow">
+        
+<p class="judul-contoh">Fitur: Blokir Kartu Debit melalui Mobile Banking (contoh)</p>
+        
+<div class="swimlane">
+          
+<div class="lane"><span class="lane-nama">User</span>
+            
+<div class="step">Pilih menu Kartu &gt; Blokir Kartu</div>
+            
+<div class="step">Pilih alasan &amp; input PIN</div>
+            
+<div class="step akhir">Lihat notifikasi kartu terblokir</div>
+          
+</div>
+          
+<div class="lane"><span class="lane-nama">Frontend</span>
+            
+<div class="step">Tampilkan daftar kartu aktif</div>
+            
+<div class="step">Tampilkan konfirmasi blokir</div>
+            
+<div class="step">Tampilkan halaman berhasil / gagal</div>
+          
+</div>
+          
+<div class="lane"><span class="lane-nama">Backend</span>
+            
+<div class="step">Ambil data kartu nasabah</div>
+            
+<div class="step">Validasi PIN &amp; status kartu</div>
+            
+<div class="step">Kirim request blokir, catat log</div>
+          
+</div>
+          
+<div class="lane"><span class="lane-nama">Middleware</span>
+            
+<div class="step kosong"></div>
+            
+<div class="step kosong"></div>
+            
+<div class="step">Teruskan ke sistem kartu, kirim response</div>
+          
+</div>
+        
+</div>
+      
+</div>
+      
+<!-- Tab 2: Business Rule -->
+      
+<div class="tab-isi" id="tab-rule">
+        
+<p class="judul-contoh">Business Rule: Blokir Kartu Debit (contoh)</p>
+        
+<table class="tabel">
+          
+<tr><th>No</th><th>Aturan</th></tr>
+          
+<tr><td>1</td><td>Hanya kartu berstatus <b>Aktif</b> yang ditampilkan dan dapat diblokir.</td></tr>
+          
+<tr><td>2</td><td>Nasabah wajib memilih alasan blokir: <b>Hilang</b>, <b>Dicuri</b>, atau <b>Lainnya</b>.</td></tr>
+          
+<tr><td>3</td><td>Blokir kartu wajib diverifikasi dengan PIN transaksi.</td></tr>
+          
+<tr><td>4</td><td>Blokir bersifat permanen. Kartu tidak dapat dibuka kembali melalui aplikasi.</td></tr>
+          
+<tr><td>5</td><td>Jika response dari sistem kartu tidak diterima (timeout), status kartu tidak diubah dan nasabah diarahkan untuk mencoba kembali.</td></tr>
+          
+<tr><td>6</td><td>Setiap permintaan blokir dicatat di log audit dan dapat dilihat di Back Office.</td></tr>
+        
+</table>
+      
+</div>
+      
+<!-- Tab 3: User Story -->
+      
+<div class="tab-isi" id="tab-story">
+        
+<p class="judul-contoh">User Story (contoh)</p>
+        
+<div class="story">
+          
+<p><b>Sebagai</b> nasabah yang kehilangan kartu debit,<br><b>saya ingin</b> memblokir kartu langsung dari aplikasi,<br><b>sehingga</b> kartu saya tidak bisa disalahgunakan tanpa harus menelepon call center.</p>
+          
+<p class="judul-kecil">Acceptance Criteria</p>
+          
+<ul class="ceklis">
+            
+<li><b>Given</b> nasabah memiliki kartu aktif, <b>when</b> membuka menu Blokir Kartu, <b>then</b> sistem menampilkan daftar kartu aktif.</li>
+            
+<li><b>Given</b> nasabah sudah memilih kartu dan alasan, <b>when</b> PIN yang diinput benar, <b>then</b> kartu terblokir dan muncul halaman berhasil.</li>
+            
+<li><b>Given</b> PIN yang diinput salah, <b>when</b> nasabah submit, <b>then</b> sistem menampilkan pesan PIN salah dan kartu tidak diblokir.</li>
+            
+<li><b>Given</b> sistem kartu tidak merespons, <b>when</b> batas waktu habis, <b>then</b> status kartu tetap aktif dan nasabah diminta mencoba kembali.</li>
+          
+</ul>
+        
+</div>
+      
+</div>
+      
+<!-- Tab 4: Error Mapping -->
+      
+<div class="tab-isi" id="tab-error">
+        
+<p class="judul-contoh">Mapping Error Code (contoh)</p>
+        
+<table class="tabel">
+          
+<tr><th>Kode</th><th>Kondisi</th><th>Pesan ke Nasabah</th><th>Aksi</th></tr>
+          
+<tr><td>00</td><td>Blokir berhasil</td><td>Kartu Anda berhasil diblokir.</td><td>Ke halaman berhasil</td></tr>
+          
+<tr><td>E01</td><td>PIN salah</td><td>PIN yang Anda masukkan salah.</td><td>Tetap di halaman PIN</td></tr>
+          
+<tr><td>E02</td><td>Kartu sudah tidak aktif</td><td>Kartu sudah tidak aktif atau sudah diblokir.</td><td>Kembali ke daftar kartu</td></tr>
+          
+<tr><td>E03</td><td>Timeout dari sistem kartu</td><td>Terjadi gangguan, silakan coba beberapa saat lagi.</td><td>Status kartu tidak berubah</td></tr>
+          
+<tr><td>E99</td><td>Error umum</td><td>Transaksi tidak dapat diproses saat ini.</td><td>Kembali ke menu Kartu</td></tr>
+        
+</table>
+      
+</div>
+    
+</div>
+  
+</section>
 
   <!-- ===== KONTAK ===== -->
   <section class="section gelap" id="kontak">
