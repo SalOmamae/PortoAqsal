@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrator</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Cek login dulu. Kalau belum login, balik ke halaman login
+    if (sessionStorage.getItem("login") !== "ya") {
+      window.location.href = "login.html";
+    }
+  </script>
+</head>
+<body>
+
+  <!-- ===== SIDEBAR KIRI ===== -->
+  <aside class="sidebar">
+    <div class="logo">Administrator</div>
+    <div class="nav-title">MAIN NAVIGATION</div>
+    <ul class="menu">
+      <li data-halaman="dashboard"><a href="#">&#9638; Dashboard</a></li>
+      <li data-halaman="transaksi" class="active"><a href="#">&#9776; Data Transaksi</a></li>
+      <li data-halaman="profil"><a href="#">&#9786; Profil</a></li>
+      <li><a href="index.html">&#8962; Lihat Portofolio</a></li>
+      <li id="tombol-logout"><a href="#">&#10140; Sign Out</a></li>
+    </ul>
+  </aside>
+
+  <!-- ===== BAGIAN KANAN ===== -->
+  <div class="main">
+
+    <!-- Header atas -->
+    <header class="topbar">
+      <span class="burger" id="burger">&#9776;</span>
+      <div class="topbar-right">
+        <span id="jam"></span>
+        <span class="user"><span class="avatar"></span> <span id="nama-user"></span></span>
+      </div>
+    </header>
+
+    <!-- ===== HALAMAN DASHBOARD ===== -->
+    <section class="content halaman" id="halaman-dashboard">
+      <div class="page-title">
+        <h1>Dashboard <small>Ringkasan data</small></h1>
+        <div class="breadcrumb">Dashboard</div>
+      </div>
+      <div class="kartu-ringkasan">
+        <div class="kartu biru"><span>Total Masuk</span><b id="total-masuk">Rp 0</b></div>
+        <div class="kartu merah"><span>Total Keluar</span><b id="total-keluar">Rp 0</b></div>
+        <div class="kartu hijau"><span>Saldo</span><b id="total-saldo">Rp 0</b></div>
+        <div class="kartu oranye"><span>Jumlah Transaksi</span><b id="total-transaksi">0</b></div>
+      </div>
+    </section>
+
+    <!-- ===== HALAMAN DATA TRANSAKSI ===== -->
+    <section class="content halaman" id="halaman-transaksi">
+      <div class="page-title">
+        <h1>Data Transaksi <small>Menampilkan semua data transaksi</small></h1>
+        <div class="breadcrumb">Dashboard &gt; <span>Data Transaksi</span></div>
+      </div>
+
+      <div class="box">
+        <!-- Tombol-tombol -->
+        <div class="buttons">
+          <button class="btn biru" id="btn-tambah">+ Tambah Data</button>
+          <button class="btn hijau" id="btn-saldo">Cek Saldo</button>
+          <button class="btn oranye" id="btn-rekap">Rekap Data</button>
+          <button class="btn ungu" id="btn-export">Export Excel</button>
+          <button class="btn merah" id="btn-hapus-semua">Hapus Transaksi</button>
+        </div>
+
+        <!-- Show entries & Search -->
+        <div class="table-tools">
+          <div>
+            Show
+            <select id="jumlah-tampil">
+              <option value="5">5</option>
+              <option value="10" selected>10</option>
+              <option value="25">25</option>
+            </select>
+            entries
+          </div>
+          <div>Search: <input type="text" id="cari"></div>
+        </div>
+
+        <!-- Tabel -->
+        <div class="tabel-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nasabah</th>
+                <th>Tanggal</th>
+                <th>Masuk</th>
+                <th>Keluar</th>
+                <th>Keterangan</th>
+                <th>Terdaftar</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="isi-tabel"></tbody>
+          </table>
+        </div>
+
+        <!-- Info & pagination -->
+        <div class="table-footer">
+          <span id="info-tabel"></span>
+          <div class="pagination" id="pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HALAMAN PROFIL ===== -->
+    <section class="content halaman" id="halaman-profil">
+      <div class="page-title">
+        <h1>Profil</h1>
+        <div class="breadcrumb">Dashboard &gt; <span>Profil</span></div>
+      </div>
+      <div class="box profil">
+        <div class="avatar besar"></div>
+        <p><b>Nama:</b> Administrator</p>
+        <p><b>Username:</b> admin</p>
+        <p><b>Role:</b> Admin</p>
+      </div>
+    </section>
+
+    <!-- Footer bawah -->
+    <footer class="footer">
+      <span><b>Copyright &copy; 2026 <a href="#">Website Belajar</a>.</b> All rights reserved.</span>
+      <span><b>Version</b> 1.0.0</span>
+    </footer>
+  </div>
+
+  <!-- ===== POPUP (MODAL) ===== -->
+  <div class="modal-latar" id="modal">
+    <div class="modal-kotak">
+      <div class="modal-header">
+        <span id="modal-judul">Judul</span>
+        <span class="modal-tutup" id="modal-tutup">&times;</span>
+      </div>
+      <div class="modal-isi" id="modal-isi"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

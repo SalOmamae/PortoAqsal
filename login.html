@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Administrator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="halaman-login">
+
+  <div class="login-box">
+    <div class="login-logo">Administrator</div>
+    <div class="login-card">
+      <p class="login-judul">Silakan login untuk masuk</p>
+
+      <form id="form-login">
+        <input type="text" id="username" placeholder="Username" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <p id="pesan-error" class="pesan-error"></p>
+        <button type="submit" class="btn biru penuh">Masuk</button>
+      </form>
+
+      <p class="login-info"><a href="index.html">&larr; Kembali ke portofolio</a></p>
+      <p class="login-info">Username: <b>admin</b> &nbsp; Password: <b>1234</b></p>
+    </div>
+  </div>
+
+  <script>
+    // Kalau sudah login, langsung lempar ke halaman admin
+    if (sessionStorage.getItem("login") === "ya") {
+      window.location.href = "admin.html";
+    }
+
+    document.getElementById("form-login").addEventListener("submit", function (e) {
+      e.preventDefault(); // biar halaman nggak reload
+
+      var user = document.getElementById("username").value;
+      var pass = document.getElementById("password").value;
+
+      if (user === "admin" && pass === "1234") {
+        sessionStorage.setItem("login", "ya");
+        sessionStorage.setItem("nama", "Administrator");
+        window.location.href = "admin.html";
+      } else {
+        document.getElementById("pesan-error").textContent = "Username atau password salah";
+      }
+    });
+  </script>
+</body>
+</html>
