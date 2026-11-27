@@ -285,27 +285,57 @@
       
 <div class="tab-isi" id="tab-story">
         
-<p class="judul-contoh">User Story (contoh)</p>
+<p class="judul-contoh">User Story: Blokir Kartu Debit (contoh)</p>
         
-<div class="story">
+<table class="tabel tabel-story">
           
-<p><b>Sebagai</b> nasabah yang kehilangan kartu debit,<br><b>saya ingin</b> memblokir kartu langsung dari aplikasi,<br><b>sehingga</b> kartu saya tidak bisa disalahgunakan tanpa harus menelepon call center.</p>
+<tr><th>User Story</th><th>Acceptance Criteria</th></tr>
           
-<p class="judul-kecil">Acceptance Criteria</p>
+<tr>
+            
+<td>Sebagai <b>Nasabah</b>, saya ingin <b>melihat daftar kartu debit yang aktif</b> agar dapat memilih kartu yang akan diblokir.</td>
+            
+<td>
+              
+<ol>
+                
+<li><b>Ketika Nasabah membuka menu Blokir Kartu</b>, Mobile Banking mengambil data kartu milik Nasabah dari Backend.</li>
+                
+<li><b>Ketika data kartu berhasil didapat</b>, Mobile Banking hanya menampilkan <b>kartu berstatus Aktif</b>, sesuai Business Rule No. 1.</li>
+                
+<li><b>Ketika Nasabah tidak memiliki kartu aktif</b>, Mobile Banking menampilkan informasi bahwa tidak ada kartu yang dapat diblokir.</li>
+              
+</ol>
+            
+</td>
           
-<ul class="ceklis">
-            
-<li><b>Given</b> nasabah memiliki kartu aktif, <b>when</b> membuka menu Blokir Kartu, <b>then</b> sistem menampilkan daftar kartu aktif.</li>
-            
-<li><b>Given</b> nasabah sudah memilih kartu dan alasan, <b>when</b> PIN yang diinput benar, <b>then</b> kartu terblokir dan muncul halaman berhasil.</li>
-            
-<li><b>Given</b> PIN yang diinput salah, <b>when</b> nasabah submit, <b>then</b> sistem menampilkan pesan PIN salah dan kartu tidak diblokir.</li>
-            
-<li><b>Given</b> sistem kartu tidak merespons, <b>when</b> batas waktu habis, <b>then</b> status kartu tetap aktif dan nasabah diminta mencoba kembali.</li>
+</tr>
           
-</ul>
+<tr>
+            
+<td>Sebagai <b>Nasabah</b>, saya ingin <b>memblokir kartu debit langsung dari aplikasi</b> agar kartu tidak dapat disalahgunakan tanpa harus menghubungi call center.</td>
+            
+<td>
+              
+<ol>
+                
+<li><b>Ketika Nasabah memilih kartu</b>, Mobile Banking meminta Nasabah memilih <b>alasan blokir</b> (Hilang, Dicuri, atau Lainnya), sesuai Business Rule No. 2.</li>
+                
+<li><b>Ketika Nasabah input PIN</b>, Backend memvalidasi PIN sesuai Business Rule No. 3.</li>
+                
+<li><b>Ketika PIN benar</b>, request blokir diteruskan ke sistem kartu melalui Middleware. Jika berhasil, <b>status kartu berubah menjadi Diblokir</b>, permintaan dicatat di log audit, dan Mobile Banking menampilkan halaman berhasil.</li>
+                
+<li><b>Ketika PIN salah</b>, Mobile Banking menampilkan pesan PIN salah dan <b>kartu tidak diblokir</b>.</li>
+                
+<li><b>Ketika sistem kartu tidak merespons (timeout)</b>, <b>status kartu tetap Aktif</b> dan Nasabah diminta mencoba kembali, sesuai Business Rule No. 5.</li>
+              
+</ol>
+            
+</td>
+          
+</tr>
         
-</div>
+</table>
       
 </div>
       
